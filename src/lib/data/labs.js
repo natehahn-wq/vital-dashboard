@@ -133,6 +133,120 @@ export const LABS_PRIOR = {
 // Aug 25, 2026 · Quest (WHOOP Advanced Labs) — fasting, collected 07:15.
 // The big panel. Most of what was pending has resulted; testosterone/SHBG,
 // hs-CRP, cystatin C, insulin, B12/folate, IGF-1 and OmegaCheck still processing.
+// Nov 23, 2026 · Quest — fasting, collected 09:32, reported 11/29. FINAL.
+// The follow-up draw. Every open item from the Aug panel was rechecked here
+// and nearly all of them closed.
+//
+// ⚠ Thyroid methodology changed. Aug used direct Free T4 and Free T3 assays;
+// this panel used the older T3-uptake / total-T4 / Free-T4-Index (T7) approach.
+// T7 is a calculated index, not a direct free-hormone measurement, so the two
+// are not numerically comparable. Both read normal.
+export const LABS_NOV2026 = {
+  date: "Nov 23, 2026",
+  source: "Quest",
+  collected: "09:32, fasting",
+  complete: true,
+  panels: {
+    metabolic: [
+      { name:"Glucose",        val:95,   unit:"mg/dL",  range:"65–99",    status:"normal", prev:94 },
+      { name:"HbA1c",          val:5.6,  unit:"%",      range:"<5.7",     status:"normal", prev:5.4,
+        note:"Added to this draw as planned. Up from 5.4 — the series now reads 5.2 → 5.3 → 5.4 → 5.6. Still non-diabetic, but a slow upward drift worth watching against the excellent HOMA-IR 1.25." },
+      { name:"eAG",            val:114,  unit:"mg/dL",  range:"—",        status:"normal", prev:null,
+        note:"Estimated average glucose from HbA1c 5.6." },
+      { name:"BUN",            val:15,   unit:"mg/dL",  range:"7–25",     status:"normal", prev:16 },
+      { name:"Creatinine",     val:1.09, unit:"mg/dL",  range:"0.60–1.29",status:"normal", prev:1.15,
+        note:"Down from 1.15. Still creatine-confounded — cystatin C eGFR 100 (Aug) remains the true read." },
+      { name:"eGFR",           val:84,   unit:"mL/min", range:">60",      status:"normal", prev:79,
+        note:"Creatinine-based, up from 79. The Aug cystatin C eGFR of 100 is the accurate figure." },
+      { name:"Sodium",         val:138,  unit:"mmol/L", range:"135–146",  status:"normal", prev:139 },
+      { name:"Potassium",      val:4.8,  unit:"mmol/L", range:"3.5–5.3",  status:"normal", prev:4.3 },
+      { name:"Chloride",       val:102,  unit:"mmol/L", range:"98–110",   status:"normal", prev:102 },
+      { name:"Carbon Dioxide", val:23,   unit:"mmol/L", range:"20–32",    status:"normal", prev:29 },
+      { name:"Calcium",        val:10.1, unit:"mg/dL",  range:"8.6–10.3", status:"normal", prev:9.9 },
+      { name:"Total Protein",  val:7.3,  unit:"g/dL",   range:"6.1–8.1",  status:"normal", prev:7.1 },
+      { name:"Albumin",        val:5.0,  unit:"g/dL",   range:"3.6–5.1",  status:"normal", prev:4.9 },
+      { name:"Globulin",       val:2.3,  unit:"g/dL",   range:"1.9–3.7",  status:"normal", prev:2.2 },
+      { name:"Albumin/Globulin",val:2.2, unit:"ratio",  range:"1.0–2.5",  status:"normal", prev:2.2 },
+      { name:"Uric Acid",      val:3.8,  unit:"mg/dL",  range:"4.0–8.0",  status:"low",    prev:null, benign:true,
+        note:"The only flag on the panel, and a benign one. Quest's own guidance: low uric acid is seldom cause for concern — the rare associations are liver or kidney disease, Fanconi, or Wilson's, all of which are excluded by the rest of this panel. Not counted as a clinical flag." },
+    ],
+    lipids: [
+      { name:"Total Cholesterol", val:136, unit:"mg/dL", range:"<200",  status:"normal", prev:135 },
+      { name:"HDL",               val:68,  unit:"mg/dL", range:"≥40",   status:"normal", prev:60,
+        note:"Up 8 points from Aug — best on record." },
+      { name:"Triglycerides",     val:67,  unit:"mg/dL", range:"<150",  status:"normal", prev:93 },
+      { name:"LDL",               val:54,  unit:"mg/dL", range:"<100",  status:"normal", prev:57,
+        note:"New best. Martin-Hopkins calc. LDL has gone 195 (pre-statin) → 85 → 71 → 57 → 54." },
+      { name:"ApoB",              val:51,  unit:"mg/dL", range:"<90",   status:"normal", prev:66,
+        note:"Added to this draw as planned. Optimal <90 — this is well inside it, and down from 66 in May '25. The better cardiovascular risk marker, and it agrees with the LDL." },
+      { name:"Chol/HDL Ratio",    val:2.0, unit:"ratio", range:"<5.0",  status:"normal", prev:2.3 },
+      { name:"LDL/HDL Ratio",     val:0.8, unit:"ratio", range:"<2.28", status:"normal", prev:null,
+        note:"Below-average risk band (<2.28). First time measured." },
+      { name:"Non-HDL Chol",      val:68,  unit:"mg/dL", range:"<130",  status:"normal", prev:75 },
+    ],
+    liver: [
+      { name:"Alkaline Phosphatase",val:50, unit:"U/L",   range:"36–130",  status:"normal", prev:49 },
+      { name:"Total Bilirubin",     val:0.7,unit:"mg/dL", range:"0.2–1.2", status:"normal", prev:0.7 },
+      { name:"Bilirubin, Direct",   val:0.2,unit:"mg/dL", range:"≤0.2",    status:"normal", prev:null },
+      { name:"Bilirubin, Indirect", val:0.5,unit:"mg/dL", range:"0.2–1.2", status:"normal", prev:null },
+      { name:"AST",                 val:26, unit:"U/L",   range:"10–40",   status:"normal", prev:21 },
+      { name:"ALT",                 val:41, unit:"U/L",   range:"9–46",    status:"normal", prev:40,
+        note:"Held at 41, so the Aug reading was not a blip. In range but at the top third — worth keeping on the watch list." },
+      { name:"GGT",                 val:18, unit:"U/L",   range:"3–95",    status:"normal", prev:null,
+        note:"Normal. With ALT at 41, a clean GGT argues against a biliary or alcohol-related cause." },
+    ],
+    hormones: [
+      { name:"Testosterone (Total)", val:459, unit:"ng/dL", range:"250–1100", status:"normal", prev:413,
+        note:"Up 46 points from Aug, retested as planned after weight stabilised. The deficit-suppression hypothesis held — 560 (native) → 377 (on DHEA) → 413 (mid-cut) → 459 (maintenance)." },
+      { name:"Free Testosterone",    val:51.9,unit:"pg/mL", range:"46.0–224.0",status:"normal", prev:50.2,
+        note:"Equilibrium dialysis, same method as Aug so this one IS comparable. Essentially flat." },
+      { name:"Bioavailable T",       val:115.8,unit:"ng/dL",range:"110.0–575.0",status:"normal", prev:null,
+        note:"First measurement. In range, lower end." },
+      { name:"SHBG",                 val:39,  unit:"nmol/L",range:"10–50",    status:"normal", prev:37 },
+      { name:"DHEA-S",               val:64,  unit:"µg/dL", range:"61–442",   status:"normal", prev:54,
+        note:"RESOLVED — back in range without restarting the supplement, exactly as the watch-and-recheck plan called for. Arc complete: 119 native → 460 supplemented → 54 → 64." },
+      { name:"Cortisol",             val:10.8,unit:"µg/dL", range:"4.0–22.0", status:"normal", prev:18.1,
+        note:"Down from 18.1. Both were morning draws, so this is a real improvement, not a timing artifact." },
+      { name:"Estradiol",            val:30,  unit:"pg/mL", range:"<39",      status:"normal", prev:30,
+        note:"Reported as <30, unchanged." },
+      { name:"TSH",                  val:1.65,unit:"mIU/L", range:"0.40–4.50",status:"normal", prev:1.52 },
+      { name:"T3 Uptake",            val:31,  unit:"%",     range:"22–35",    status:"normal", prev:null, methodChange:true },
+      { name:"T4 (Total)",           val:7.6, unit:"µg/dL", range:"4.9–10.5", status:"normal", prev:null, methodChange:true },
+      { name:"Free T4 Index (T7)",   val:2.4, unit:"index", range:"1.4–3.8",  status:"normal", prev:null, methodChange:true,
+        note:"Older thyroid methodology this draw — T7 is a calculated index, not the direct Free T4 assay used in Aug (1.4 ng/dL). Not numerically comparable; both normal." },
+      { name:"Vitamin D",            val:44,  unit:"ng/mL", range:"30–100",   status:"normal", prev:57,
+        note:"Down from the August peak of 57, as predicted for a seasonal decline. Still comfortably optimal (>30) with no supplement — so the winter-trough recheck is effectively answered and no restart is needed." },
+    ],
+    special: [
+      { name:"hs-CRP",          val:0.2, unit:"mg/L",  range:"<1.0",    status:"normal", prev:0.2,
+        note:"Reported <0.2. Fourth consecutive optimal: 0.9 → 0.1 → <0.2 → <0.2." },
+      { name:"Ferritin",        val:129, unit:"ng/mL", range:"38–380",  status:"normal", prev:153 },
+      { name:"Iron, Total",     val:133, unit:"µg/dL", range:"50–180",  status:"normal", prev:59,
+        note:"Up from 59 — more than doubled on dietary iron alone." },
+      { name:"TIBC",            val:325, unit:"µg/dL", range:"250–425", status:"normal", prev:313 },
+      { name:"% Saturation",    val:41,  unit:"%",     range:"20–48",   status:"normal", prev:19,
+        note:"RESOLVED — 19% to 41%, mid-range, on the dietary fix alone. No iron supplementation was needed, which is what the recheck-don't-treat call was betting on." },
+    ],
+    cbc: [
+      { name:"WBC",             val:5.7,   unit:"K/uL",   range:"3.8–10.8",   status:"normal", prev:5.8 },
+      { name:"RBC",             val:4.63,  unit:"M/uL",   range:"4.20–5.80",  status:"normal", prev:4.71 },
+      { name:"Hemoglobin",      val:14.1,  unit:"g/dL",   range:"13.2–17.1",  status:"normal", prev:14.3 },
+      { name:"Hematocrit",      val:43.7,  unit:"%",      range:"39.4–51.1",  status:"normal", prev:44.5 },
+      { name:"MCV",             val:94.4,  unit:"fL",     range:"81.4–101.7", status:"normal", prev:94.5 },
+      { name:"MCH",             val:30.5,  unit:"pg",     range:"27.0–33.0",  status:"normal", prev:30.4 },
+      { name:"MCHC",            val:32.3,  unit:"g/dL",   range:"31.6–35.4",  status:"normal", prev:32.1 },
+      { name:"RDW",             val:12.5,  unit:"%",      range:"11.0–15.0",  status:"normal", prev:12.8 },
+      { name:"Platelets",       val:183,   unit:"K/uL",   range:"140–400",    status:"normal", prev:184 },
+      { name:"MPV",             val:11.3,  unit:"fL",     range:"7.5–12.5",   status:"normal", prev:11.6 },
+      { name:"Neutrophils",     val:3089,  unit:"cells/uL",range:"1500–7800", status:"normal", prev:3178 },
+      { name:"Lymphocytes",     val:1910,  unit:"cells/uL",range:"850–3900",  status:"normal", prev:1972 },
+      { name:"Monocytes",       val:542,   unit:"cells/uL",range:"200–950",   status:"normal", prev:481 },
+      { name:"Eosinophils",     val:120,   unit:"cells/uL",range:"15–500",    status:"normal", prev:139 },
+      { name:"Basophils",       val:40,    unit:"cells/uL",range:"0–200",     status:"normal", prev:29 },
+    ],
+  },
+};
+
 export const LABS_AUG2026 = {
   date: "Aug 25, 2026",
   source: "Quest · WHOOP Advanced Labs",
@@ -273,19 +387,29 @@ export const LABS = {
   date: "Jan 15, 2026",
   source: "ExamOne / Quest",
   note: "Lipid, metabolic & liver screen. Hormones, HbA1c, CRP, ApoB not drawn — see May 23 BioLab for those.",
-  // Current out-of-range set as of the Aug 25, 2026 Quest panel.
+  // Current out-of-range set as of the Nov 23, 2026 Quest panel.
+  // Both are lab-flagged but clinically benign — zero actionable flags.
   outOfRange: [
-    { name:"DHEA-S",       val:54, unit:"µg/dL", range:"61–442", status:"low",
-      note:"Overcorrected after stopping the DHEA supplement (~Feb 2026): 460 high → 54 low. Worth discussing a low-dose restart." },
-    { name:"% Saturation", val:19, unit:"%",     range:"20–48",  status:"low",
-      note:"Marginally low. Ferritin 153 and a clean CBC argue against true iron deficiency — recheck rather than treat." },
+    { name:"Uric Acid",    val:3.8, unit:"mg/dL", range:"4.0–8.0", status:"low", benign:true,
+      note:"Benign. Quest's own guidance: low uric acid is seldom cause for concern. The rare associations — liver or kidney disease, Fanconi, Wilson's — are all excluded by the rest of this panel." },
     { name:"BMI",          val:25.9,unit:"",     range:"18.5–24.9",status:"high", benign:true,
-      note:"Sep '26 DXA: 191.1 lb, down from 216. BMI ignores body composition — at 14.3% body fat and 155.7 lb lean, this is a lean-mass artifact, not adiposity. Not a clinical flag." },
+      note:"Sep '26 DXA: 191.1 lb, down from 216. BMI ignores body composition — at 14.3% body fat and 155.7 lb lean, this is a lean-mass artifact, not adiposity." },
+  ],
+  // Watch item — in range, but the trend is worth tracking.
+  watch: [
+    { name:"HbA1c",  val:5.6, unit:"%",   range:"<5.7",
+      note:"5.2 → 5.3 → 5.4 → 5.6 over two years. Still non-diabetic and sitting against an excellent HOMA-IR of 1.25, but the drift is consistent enough to keep on the list." },
+    { name:"ALT",    val:41,  unit:"U/L", range:"9–46",
+      note:"Held at 41 across two draws, so the Aug value was not a blip. In range but top third; GGT 18 argues against a biliary or alcohol cause." },
   ],
   // Resolved since the prior panel — kept so the improvement is visible.
   resolved: [
-    { name:"Albumin",    was:"5.5 g/dL (high)", now:"4.9 g/dL", note:"Fully normal on the Aug 2026 panel." },
-    { name:"Monocyte %", was:"8.3% (flagged)",  now:"481 cells/µL", note:"Absolute count normal; Quest does not flag the differential. Was noise." },
+    { name:"Iron saturation", was:"19% (low)", now:"41%",
+      note:"Resolved on dietary iron alone — no supplementation. Iron 59 → 133." },
+    { name:"DHEA-S",          was:"54 (low)",  now:"64",
+      note:"Back in range without restarting the supplement, as the recheck plan called for." },
+    { name:"Albumin",         was:"5.5 g/dL (high)", now:"5.0 g/dL", note:"Normal since Aug 2026." },
+    { name:"Monocyte %",      was:"8.3% (flagged)",  now:"542 cells/µL", note:"Absolute count normal; Quest does not flag the differential. Was noise." },
   ],
   panels: {
     metabolic: [
@@ -352,23 +476,32 @@ export const LABS = {
 // metabolic / lipids / liver / hormones / special / CBC. Only markers not
 // drawn in Aug 2026 carry notRedrawn + their original draw date.
 export const LABS_MERGED = {
-  date: "Aug 25, 2026",
+  date: "Nov 23, 2026",
   panels: {
-    metabolic: [
-      ...LABS_AUG2026.panels.metabolic,
-      { name:"HbA1c",         val:5.4,  unit:"%",     range:"<5.7",   status:"normal", prev:5.3,  notRedrawn:true, drawDate:"Sep 26, 2025" },
-    ],
+    metabolic: [...LABS_NOV2026.panels.metabolic],
     lipids: [
-      ...LABS_AUG2026.panels.lipids,
-      { name:"ApoB",          val:66,   unit:"mg/dL", range:"49–173", status:"normal", prev:null, notRedrawn:true, drawDate:"May 23, 2025" },
+      ...LABS_NOV2026.panels.lipids,
       { name:"Lipoprotein(a)",val:23,   unit:"nmol/L",range:"<75",    status:"normal", prev:null, notRedrawn:true, drawDate:"Jul 31, 2024",
         note:"Normal. Genetic — once-in-a-lifetime test, permanently closed." },
     ],
-    liver:    [...LABS_AUG2026.panels.liver],
-    hormones: [...LABS_AUG2026.panels.hormones],
-    special:  [...LABS_AUG2026.panels.special],
-    cbc:      [...LABS_AUG2026.panels.cbc],
-    omega:    [...LABS_AUG2026.panels.omega],
+    liver:    [...LABS_NOV2026.panels.liver],
+    hormones: [...LABS_NOV2026.panels.hormones],
+    special: [
+      ...LABS_NOV2026.panels.special,
+      { name:"Cystatin C",      val:0.86,unit:"mg/L",  range:"0.60–1.00",status:"normal", prev:null, notRedrawn:true, drawDate:"Aug 25, 2026" },
+      { name:"Cystatin C eGFR", val:100, unit:"mL/min",range:">60",     status:"normal", prev:null, notRedrawn:true, drawDate:"Aug 25, 2026",
+        note:"The true kidney read. Not redrawn in Nov — creatinine-based eGFR 84 remains understated by the creatine artifact." },
+      { name:"Insulin (fasting)",val:5.4,unit:"µIU/mL",range:"≤18.4",  status:"normal", prev:null, notRedrawn:true, drawDate:"Aug 25, 2026" },
+      { name:"HOMA-IR",         val:1.25,unit:"index", range:"<2.0",   status:"normal", prev:null, notRedrawn:true, drawDate:"Aug 25, 2026" },
+      { name:"IGF-1",           val:185, unit:"ng/mL", range:"52–328", status:"normal", prev:null, notRedrawn:true, drawDate:"Aug 25, 2026" },
+      { name:"Creatine Kinase", val:86,  unit:"U/L",   range:"26–366", status:"normal", prev:null, notRedrawn:true, drawDate:"Aug 25, 2026" },
+      { name:"Vitamin B12",     val:405, unit:"pg/mL", range:"200–1100",status:"normal",prev:null, notRedrawn:true, drawDate:"Aug 25, 2026" },
+      { name:"Folate",          val:9.2, unit:"ng/mL", range:">5.4",   status:"normal", prev:null, notRedrawn:true, drawDate:"Aug 25, 2026" },
+      { name:"Homocysteine",    val:10.2,unit:"µmol/L",range:"5.5–16.2",status:"normal",prev:12.3, notRedrawn:true, drawDate:"May 23, 2025" },
+      { name:"PSA",             val:0.766,unit:"ng/mL",range:"0–4.0",  status:"normal", prev:0.845,notRedrawn:true, drawDate:"May 23, 2025" },
+    ],
+    cbc:      [...LABS_NOV2026.panels.cbc],
+    omega:    LABS_AUG2026.panels.omega.map(m=>({...m, notRedrawn:true, drawDate:"Aug 25, 2026"})),
   },
 };
 
@@ -376,29 +509,29 @@ export const LABS_MERGED = {
 // Everything else from this draw has resulted; see LABS_AUG2026.
 // Panel complete — every marker resulted 8/26–8/30. Nothing outstanding.
 export const LABS_PENDING = {
-  date: "Aug 25, 2026", source: "Quest · WHOOP Advanced Labs",
+  date: "Nov 23, 2026", source: "Quest",
   complete: true,
-  note: "Complete — all ~90 markers resulted 8/26–8/30.",
+  note: "Complete — Nov 23 2026 follow-up resulted 11/29. Nothing outstanding.",
   markers: [],
 };
 
 // Headline numbers for the Labs summary card.
 export const PANEL_HEADLINE = [
-  { label:"HOMA-IR",        val:"1.25"  },
+  { label:"ApoB",           val:"51"    },
+  { label:"LDL",            val:"54"    },
   { label:"hs-CRP",         val:"<0.2"  },
-  { label:"LDL",            val:"57"    },
-  { label:"Cystatin eGFR",  val:"100"   },
-  { label:"Omega-3 Index",  val:"6.8%"  },
-  { label:"Vitamin D",      val:"57"    },
-  { label:"Testosterone",   val:"413"   },
+  { label:"Testosterone",   val:"459"   },
+  { label:"Iron Sat",       val:"41%"   },
+  { label:"DHEA-S",         val:"64"    },
+  { label:"HOMA-IR",        val:"1.25"  },
 ];
 
 // One-line verdict for the Labs overview.
 export const PANEL_VERDICT = {
-  date: "Aug 2026",
-  headline: "One actionable flag on the entire panel: iron saturation 19% (low; dietary iron fix, recheck ~3 months). All else optimal or normal.",
+  date: "Nov 2026",
+  headline: "Zero actionable flags. Both open items from August closed without treatment — iron saturation 19% → 41% on diet alone, DHEA-S 54 → 64 back in range off supplement. The one lab-flagged value, uric acid 3.8, is benign.",
   complete: true,
-  markerCount: "~90",
+  markerCount: "~60",
   flagCount: 1,
 };
 
@@ -416,7 +549,8 @@ export const LAB_HISTORY = {
     { d:"Feb '25",   trig:183,  hdl:38,   ldl:87,  chol:162, apob:71,  crp:0.9,  era:"on-statin", nonFasting:true },
     { d:"May '25",   trig:66,   hdl:60,   ldl:64,  chol:139, apob:66,  crp:0.1,  era:"on-statin", nonFasting:true },
     { d:"Jan '26",   trig:80,   hdl:62,   ldl:71,  chol:149, apob:null, crp:null, era:"on-statin" },
-    { d:"Aug '26",   trig:93,   hdl:60,   ldl:57,  chol:135, apob:null, crp:null, era:"on-statin" },
+    { d:"Aug '26",   trig:93,   hdl:60,   ldl:57,  chol:135, apob:null, crp:0.2,  era:"on-statin" },
+    { d:"Nov '26",   trig:67,   hdl:68,   ldl:54,  chol:136, apob:51,  crp:0.2,  era:"on-statin" },
   ],
   metabolic: [
     { d:"Dec '23",   hba1c:5.2, glucose:null,alt:null,ast:null,egfr:null,creatinine:null },
@@ -426,21 +560,25 @@ export const LAB_HISTORY = {
     { d:"Sep '25",   hba1c:5.4, glucose:null,alt:null,ast:null,egfr:null,creatinine:null },
     { d:"Jan '26",   hba1c:5.4, glucose:97,  alt:24, ast:21, egfr:77,  creatinine:1.00 },
     { d:"Aug '26",   hba1c:5.4, glucose:94,  alt:40, ast:21, egfr:79,  creatinine:1.15 },
+    { d:"Nov '26",   hba1c:5.6, glucose:95,  alt:41, ast:26, egfr:84,  creatinine:1.09 },
   ],
   hormones: [
     { d:"Feb '25",   testo:560,   dheas:119.1, vitd:26.5, tsh:1.30, cortisol:11.7 },
     { d:"May '25",   testo:377.1, dheas:460.3, vitd:36.5, tsh:1.21, cortisol:9.1  },
     { d:"Aug '26",   testo:413,   dheas:54,    vitd:57,   tsh:1.52, cortisol:18.1 },
+    { d:"Nov '26",   testo:459,   dheas:64,    vitd:44,   tsh:1.65, cortisol:10.8 },
   ],
   special: [
     { d:"Feb '25",   ferritin:394.5, homocysteine:12.3, psa:0.845 },
     { d:"May '25",   ferritin:178.2, homocysteine:10.2, psa:0.766 },
     { d:"Aug '26",   ferritin:153,   homocysteine:null, psa:null  },
+    { d:"Nov '26",   ferritin:129,   homocysteine:null, psa:null  },
   ],
   cbc: [
     { d:"Feb '25",   hgb:14.8, wbc:9.5, plt:194, hct:42.4, rbc:4.85 },
     { d:"May '25",   hgb:15.2, wbc:6.1, plt:206, hct:45.5, rbc:5.13 },
     { d:"Aug '26",   hgb:14.3, wbc:5.8, plt:184, hct:44.5, rbc:4.70 },
+    { d:"Nov '26",   hgb:14.1, wbc:5.7, plt:183, hct:43.7, rbc:4.63 },
   ],
 };
 

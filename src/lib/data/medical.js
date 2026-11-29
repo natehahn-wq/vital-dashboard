@@ -133,34 +133,44 @@ export const SCREENINGS = [
     note: "23 — normal. Genetic marker, once-in-a-lifetime test. Permanently closed.",
   },
   {
-    name: "Comprehensive labs", lastDone: "Aug 2026", nextDue: "Annual",
+    name: "Comprehensive labs", lastDone: "Nov 23, 2026", nextDue: "~Nov 2027",
     status: "current",
-    note: "Quest / WHOOP Advanced Labs — COMPLETE. All ~90 markers resulted 8/26–8/30.",
+    note: "Quest follow-up — COMPLETE. Every open item from the Aug panel rechecked and closed.",
   },
   {
-    name: "Iron panel recheck", lastDone: "Aug 2026", nextDue: "~Nov 2026",
-    status: "action",
-    note: "Saturation 19%. Dietary iron first — ferritin 153 and a clean CBC argue against treating.",
+    name: "Iron panel recheck", lastDone: "Nov 2026", nextDue: "Closed",
+    status: "closed",
+    note: "19% → 41% on diet alone, iron 59 → 133. No supplementation needed.",
   },
   {
-    name: "DHEA-S recheck", lastDone: "Aug 2026", nextDue: "~Dec 2026",
-    status: "action",
-    note: "54 off supplement; native baseline was ~119. Recheck before deciding on any restart.",
+    name: "DHEA-S recheck", lastDone: "Nov 2026", nextDue: "Closed",
+    status: "closed",
+    note: "54 → 64, back in range without restarting the supplement.",
   },
   {
-    name: "Testosterone retest", lastDone: "Aug 2026", nextDue: "At maintenance (~3–6 mo)",
-    status: "action",
-    note: "413 was drawn mid −27 lb deficit, which suppresses T 10–25%. Retest once weight-stable.",
+    name: "Testosterone retest", lastDone: "Nov 2026", nextDue: "Closed",
+    status: "closed",
+    note: "459 at weight-stable maintenance, up from 413 mid-cut. Above the 400 line.",
   },
   {
-    name: "ApoB + HbA1c", lastDone: "May '25 / Sep '25", nextDue: "Add to next draw",
-    status: "action",
-    note: "Neither was on the Aug 2026 panel. Last values ApoB 66, HbA1c 5.4.",
+    name: "ApoB + HbA1c", lastDone: "Nov 2026", nextDue: "Closed",
+    status: "closed",
+    note: "Both added as planned. ApoB 51 (optimal <90), HbA1c 5.6.",
   },
   {
-    name: "Vitamin D recheck", lastDone: "Aug 2026", nextDue: "Feb–Mar 2027",
+    name: "Vitamin D recheck", lastDone: "Nov 2026", nextDue: "Optional Feb–Mar 2027",
+    status: "current",
+    note: "44 in November, down from the 57 summer peak — seasonal decline confirmed, still optimal with no supplement.",
+  },
+  {
+    name: "HbA1c trend", lastDone: "Nov 2026", nextDue: "Next draw",
     status: "action",
-    note: "57 in August off supplement — that is the seasonal peak. Winter trough is the number that decides restart.",
+    note: "5.2 → 5.3 → 5.4 → 5.6 over two years. Still under 5.7 and sitting against HOMA-IR 1.25, but the drift is consistent enough to track.",
+  },
+  {
+    name: "ALT watch", lastDone: "Nov 2026", nextDue: "Next draw",
+    status: "action",
+    note: "41 across two consecutive draws, so not a blip. In range; GGT 18 rules out a biliary or alcohol cause.",
   },
   {
     name: "DXA body composition", lastDone: "Sep 2, 2026", nextDue: "~Sep 2027",
@@ -185,13 +195,13 @@ export const BP_LOG = [
 // or supplement explains it.
 export const LAB_CONTEXT = {
   lipids: {
-    title: "On max-intensity statin — best panel on record",
-    body: "LDL 57, total cholesterol 135, non-HDL 75 (Aug 2026). These are treated values, not lifestyle-only — rosuvastatin 40 mg since ~May 2024. LDL has gone 85 → 71 → 57 on therapy.",
+    title: "ApoB confirms it — best panel on record",
+    body: "Nov '26: LDL 54, ApoB 51, HDL 68, triglycerides 67, non-HDL 68, LDL/HDL 0.8. ApoB was added to this draw as planned and came back at 51 against an optimal threshold of 90 — it independently confirms what the LDL has been saying rather than contradicting it, which is the main thing ApoB is for. Treated values on rosuvastatin 40 mg. LDL arc: 195 pre-statin → 85 → 71 → 57 → 54.",
     tone: "info",
   },
   egfr: {
-    title: "Kidney function — confirmed normal (cystatin C)",
-    body: "Closed. Cystatin C 0.86 gives a true eGFR of 100 mL/min, while the creatinine-based number reads 77–79 — a gap of roughly 21 points. Cystatin C is unaffected by muscle mass or creatine, so this confirms the creatinine sequence (97 → 77 → 79) tracked the start of creatine supplementation in spring 2025, not any decline in filtration. Kidneys are excellent. The creatinine-based eGFR will stay understated as long as creatine continues; read the cystatin number instead.",
+    title: "Kidney function — confirmed normal, and improving",
+    body: "Closed. Cystatin C 0.86 gave a true eGFR of 100 in August, against a creatinine-based 79 — a 21-point gap. Cystatin C is unaffected by muscle mass or creatine, confirming the creatinine sequence (97 → 77 → 79) tracked the start of creatine supplementation, not declining filtration. The Nov creatinine has since fallen to 1.09 with eGFR up to 84, moving in the right direction even on the confounded measure. Read the cystatin number; the creatinine one stays understated while creatine continues.",
     tone: "info",
   },
   igf1: {
@@ -200,23 +210,23 @@ export const LAB_CONTEXT = {
     tone: "info",
   },
   freeT: {
-    title: "Method changed — do not compare to 2025 values",
-    body: "Free testosterone 50.2 pg/mL by equilibrium dialysis, the gold-standard method. The Feb and May 2025 values (10.8 and 6.99 ng/dL) were calculated, not measured, and are in different units — the three are not on a comparable scale and any trend line across them is meaningless. Read 50.2 on its own: in range, lower third, consistent with total T 413 drawn mid-deficit.",
-    tone: "caution",
+    title: "Aug→Nov is comparable; the 2025 values are not",
+    body: "Free testosterone 51.9 pg/mL by equilibrium dialysis (Nov '26), against 50.2 in Aug — same method, so THAT comparison is valid and it reads as flat. The Feb and May 2025 values (10.8 and 6.99 ng/dL) were calculated rather than measured and are in different units, so they do not belong on the same trend line. Bioavailable T 115.8 was added this draw. In range, lower third, alongside a total T of 459.",
+    tone: "info",
   },
   dheas: {
-    title: "Full arc — native low, supplemented high, now near baseline",
-    body: "119.1 native baseline (LOW, Feb '25, pre-supplement) → 460.3 (HIGH, May '25, on DHEA) → 54 (LOW, Aug '26, off it since Feb 2026). The 54 is only modestly below his own native baseline, so this is a return toward where he actually sits rather than a new problem. Recheck in 3–4 months; no supplement restart.",
+    title: "Resolved — back in range without restarting",
+    body: "Full arc: 119.1 native (low, pre-supplement) → 460.3 on DHEA → 54 off it → 64 (Nov '26, in range). It recovered on its own, which is why the call was to recheck rather than restart. Now sitting just above his own native baseline.",
     tone: "info",
   },
   vitaminD: {
-    title: "Higher off the supplement than on it",
-    body: "Vitamin D was 36.5 while supplementing, and is 57 now with the supplement stopped since ~Feb 2026. Sun exposure and the late-August draw likely explain it. No restart needed.",
+    title: "Seasonal decline confirmed — still no restart needed",
+    body: "36.5 supplemented → 57 (Aug, summer peak) → 44 (Nov). The drop is the expected seasonal fall and it arrived on schedule, which confirms the August value was a peak rather than a new baseline. Still comfortably optimal at 44 with no supplement, so the planned Feb–Mar trough check is largely answered already.",
     tone: "info",
   },
   testosterone: {
-    title: "Acceptable — retest at weight-stable maintenance",
-    body: "Corrected full history: 560 (Feb '25, BioLab) → 377 (May '25) → 413 (Aug '26, LC/MS, 7 AM fasted, off DHEA six months). The 413 is the first clean draw, taken during an active ~27 lb semaglutide deficit that suppresses T by 10–25%. Not hypogonadal — that needs <300 twice plus symptoms, and LH 5.4 / FSH 8.7 are both normal. Plan: retest once at maintenance in 3–6 months. Only if it is still <400 there does the unrepaired bilateral varicocele conversation resurface with urology. TRT is not on the table given the 2017 PE and Xarelto.",
+    title: "Retested at maintenance — the deficit hypothesis held",
+    body: "Full arc: 560 (Feb '25, native) → 377 (May '25, on DHEA) → 413 (Aug '26, mid −27 lb cut) → 459 (Nov '26, weight-stable). The retest came back 46 points higher once the deficit ended, which is what the suppression hypothesis predicted. Free T 51.9 by dialysis is flat against Aug's 50.2 — same method, so that comparison is real. Comfortably above the 400 line, so the varicocele conversation does not resurface. TRT remains off the table given the 2017 PE and Xarelto.",
     tone: "info",
   },
   insulin: {
@@ -230,8 +240,8 @@ export const LAB_CONTEXT = {
     tone: "info",
   },
   hscrp: {
-    title: "Third consecutive optimal value",
-    body: "hs-CRP <0.2 mg/L. Across 18 months: 0.9 → 0.1 → <0.2. Systemic inflammation is consistently absent.",
+    title: "Fourth consecutive optimal value",
+    body: "hs-CRP <0.2 mg/L again. Across 21 months: 0.9 → 0.1 → <0.2 → <0.2. Systemic inflammation is consistently absent.",
     tone: "info",
   },
   fastingStatus: {
@@ -255,9 +265,9 @@ export const LAB_CONTEXT = {
     tone: "info",
   },
   ironSat: {
-    title: "Marginally low iron saturation",
-    body: "% saturation 19 against a 20 floor, with iron 59 and TIBC 313. Ferritin 153 and a fully normal CBC argue against true iron deficiency — this reads as a soft flag to recheck, not to start iron.",
-    tone: "caution",
+    title: "Resolved on diet alone",
+    body: "19% → 41% between August and November, with iron climbing 59 → 133. No supplementation was used. The recheck-rather-than-treat call was the right one: ferritin 129 and a normal CBC confirm there was never a true deficiency to correct.",
+    tone: "info",
   },
   cortisol: {
     title: "Read against the AM reference",

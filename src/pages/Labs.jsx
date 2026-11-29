@@ -8,7 +8,8 @@ import {
 } from "recharts";
 import { P, FF, S } from "../lib/theme.js";
 import { LABS, LABS_MERGED, LAB_HISTORY, LAB_REFS, PANEL_TREND_KEYS, LABS_PENDING,
-         LABS_2024, LABS_PRIOR2, LABS_PRIOR, LABS_AUG2026, PANEL_VERDICT, PANEL_HEADLINE } from "../lib/data/labs.js";
+         LABS_2024, LABS_PRIOR2, LABS_PRIOR, LABS_AUG2026, LABS_NOV2026,
+         PANEL_VERDICT, PANEL_HEADLINE } from "../lib/data/labs.js";
 import { LAB_CONTEXT } from "../lib/data/medical.js";
 import { DXA, SCAN_HISTORY } from "../lib/data/body.js";
 import { SLabel, BioCard } from "../components/shared.jsx";
@@ -44,7 +45,8 @@ function ContextNote({ ctx }) {
 // their own, so their fasting status and per-marker notes are readable rather
 // than only feeding trend points.
 const DRAW_ARCHIVE = [
-  { id:"aug26", src:LABS_AUG2026, label:"Quest · WHOOP Advanced Labs", accent:P.sage },
+  { id:"nov26", src:LABS_NOV2026, label:"Quest · follow-up",           accent:P.sage },
+  { id:"aug26", src:LABS_AUG2026, label:"Quest · WHOOP Advanced Labs", accent:P.steel },
   { id:"jan26", src:LABS,         label:"ExamOne / Quest",             accent:P.steel },
   { id:"may25", src:LABS_PRIOR,   label:"BioLab",                      accent:P.violet },
   { id:"feb25", src:LABS_PRIOR2,  label:"BioLab",                      accent:P.violet },
@@ -162,9 +164,9 @@ export function Labs(){
         </div>
         <div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:6}}>
           {[
-            {label:"Aug 25, 2026",sublabel:"Quest · CMP, lipids, hormones, thyroid, iron, CBC",badge:"LATEST",color:P.sage},
-            {label:"Sep 26, 2025",sublabel:"HbA1c 5.4%",badge:"HbA1c",color:P.steel},
-            {label:"May 23, 2025",sublabel:"BioLab · ApoB, hs-CRP, homocysteine, PSA",badge:"NOT REDRAWN",color:P.violet},
+            {label:"Nov 23, 2026",sublabel:"Quest · CMP, lipids, ApoB, HbA1c, hormones, iron, CBC",badge:"LATEST",color:P.sage},
+            {label:"Aug 25, 2026",sublabel:"Quest · cystatin C, insulin, IGF-1, omega-3, B12",badge:"NOT REDRAWN",color:P.steel},
+            {label:"May 23, 2025",sublabel:"BioLab · homocysteine, PSA",badge:"NOT REDRAWN",color:P.violet},
           ].map(({label,sublabel,badge,color})=>(
             <div key={label} style={{display:"flex",alignItems:"center",gap:8,padding:"5px 11px",
               borderRadius:7,background:color+"0C",border:`1px solid ${color}33`}}>
