@@ -96,8 +96,6 @@ export const SCORES_NOW = {
       {name:"HRV (3-mo avg)",       val:"43.2 ms", note:"Baseline zone — below personal mean 44.4",  score:45, trend:"flag"},
       {name:"RHR (3-mo avg)",       val:"51.0 bpm",      score:49, trend:"flag"},
       {name:"Sleep Duration (avg)", val:"8.5h",    note:"3mo avg — last night 8h 32m (95% perf, 10:02PM–6:44AM)", score:90, trend:"stable"},
-      {name:"Recovery today",       val:"37%",     note:"Well below 3mo avg of 63.9% — post-high-strain day",score:37, trend:"flag"},
-      {name:"HRV today",            val:"37 ms",   note:"Below 3mo avg 43.2ms — suppressed zone",    score:38, trend:"flag"},
     ]},
 };
 
@@ -165,23 +163,32 @@ const GYM_CATS = ['strength', 'weight', 'functional'];
 const isGym = cat => cat && GYM_CATS.some(g => cat.toLowerCase().includes(g));
 const _scoreRecovery = r => r >= 70 ? 90 : r >= 55 ? 75 : r >= 40 ? 60 : 45;
 const _scoreHRV = h => h >= 60 ? 90 : h >= 45 ? 78 : h >= 35 ? 65 : 50;
-const _scoreRHR = r => r <= 50 ? 90 : r <= 55 ? 80 : r <= 60 ? 70 : 55;
-const _scoreSleep = h => h >= 8 ? 90 : h >= 7 ? 80 : h >= 6 ? 65 : 50;
+// Guard the zero case first. The old form was `r <= 50 ? 90 : ...`, so a
+// missing RHR of 0 scored as excellent — the best possible result for having
+// no data at all.
+const _scoreRHR = r => r <= 0 ? null : r <= 50 ? 90 : r <= 55 ? 80 : r <= 60 ? 70 : 55;
+const _scoreSleep = h => h <= 0 ? null : h >= 8 ? 90 : h >= 7 ? 80 : h >= 6 ? 65 : 50;
+// Sleep performance (% of need met) — used when duration is unavailable.
+const _scoreSleepPerf = p => p <= 0 ? null : p >= 90 ? 90 : p >= 80 ? 78 : p >= 70 ? 65 : 50;
 const _scoreWeeklyStrain = s => s >= 80 ? 90 : s >= 60 ? 80 : s >= 40 ? 70 : 55;
 const _scoreGymSessions = g => g >= 4 ? 90 : g >= 3 ? 80 : g >= 2 ? 65 : 50;
 const _avg = arr => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
 const SPORT_GYM = new Set([48, 97]);
 
 export function recomputeScoresFromHistory(liveDays) {
-  const hrvArr = [], rhrArr = [], recArr = [], sleepArr = [];
+  const hrvArr = [], rhrArr = [], recArr = [], sleepArr = [], sleepPerfArr = [];
   let totalStrain = 0, gymCount = 0, sessionCount = 0;
   const days = liveDays || [];
   days.forEach(d => {
     if (d.hrv > 0) hrvArr.push(d.hrv);
     if (d.rhr > 0) rhrArr.push(d.rhr);
     if (d.recovery > 0) recArr.push(d.recovery);
+    // Sleep duration and sleep performance are different measurements and are
+    // kept apart. The feed currently supplies only performance (a % of need
+    // met); the old code divided that percentage by 10 and treated the result
+    // as hours, so 92.8% became "9.3 hours".
     if (d.sdur > 0) sleepArr.push(d.sdur);
-    else if (d.sleep > 0 && !d.sdur) sleepArr.push(d.sleep > 10 ? d.sleep / 10 : 8);
+    if (d.sleep > 0) sleepPerfArr.push(d.sleep);
     (d.workouts || []).forEach(w => {
       sessionCount++;
       if (w.strain) totalStrain += w.strain;
@@ -192,27 +199,71 @@ export function recomputeScoresFromHistory(liveDays) {
   const weeksInRange = Math.max(1, days.length / 7);
   const weeklyStrain = totalStrain / weeksInRange;
   const weeklyGym = gymCount / weeksInRange;
-  const avgHRV = _avg(hrvArr), avgRHR = _avg(rhrArr), avgRec = _avg(recArr), avgSleep = _avg(sleepArr);
+  const avgHRV = _avg(hrvArr), avgRHR = _avg(rhrArr), avgRec = _avg(recArr);
+  const avgSleep = _avg(sleepArr), avgSleepPerf = _avg(sleepPerfArr);
   const recScore = _scoreRecovery(avgRec), hrvScore = _scoreHRV(avgHRV), rhrScore = _scoreRHR(avgRHR);
-  const sleepSc = _scoreSleep(avgSleep), strainScore = _scoreWeeklyStrain(weeklyStrain), gymScore = _scoreGymSessions(weeklyGym);
-  return { avgHRV, avgRHR, avgRec, avgSleep, weeklyStrain, weeklyGym, gymCount, sessionCount,
-           recScore, hrvScore, rhrScore, sleepScore: sleepSc, strainScore, gymScore, days: days.length, weeksInRange };
+  // Prefer measured duration; fall back to performance, scored on its own scale.
+  const sleepSc = _scoreSleep(avgSleep) ?? _scoreSleepPerf(avgSleepPerf);
+  const sleepBasis = avgSleep > 0 ? "duration" : avgSleepPerf > 0 ? "performance" : "none";
+  const strainScore = _scoreWeeklyStrain(weeklyStrain), gymScore = _scoreGymSessions(weeklyGym);
+  // usable = we actually have the physiology needed to score this domain.
+  const usable = recArr.length > 0 && hrvArr.length > 0;
+  return { avgHRV, avgRHR, avgRec, avgSleep, avgSleepPerf, sleepBasis, usable,
+           weeklyStrain, weeklyGym, gymCount, sessionCount,
+           recScore, hrvScore, rhrScore, sleepScore: sleepSc, strainScore, gymScore,
+           days: days.length, weeksInRange };
 }
 
 export function applyLiveScores(stats, rangeLabel) {
-  const { avgHRV, avgRHR, avgRec, avgSleep, weeklyStrain, weeklyGym, gymCount, sessionCount,
+  const { avgHRV, avgRHR, avgRec, avgSleep, avgSleepPerf, sleepBasis, usable,
+          weeklyStrain, weeklyGym, gymCount, sessionCount,
           recScore, hrvScore, rhrScore, sleepScore, strainScore, gymScore } = stats;
 
-  const recoveryOverall = Math.round(recScore * 0.35 + hrvScore * 0.25 + sleepScore * 0.25 + rhrScore * 0.15);
+  // No usable physiology in the window — leave the existing values alone rather
+  // than averaging an empty set into a fabricated score. This is what produced
+  // a "54" locally, where the API route does not exist and the static calendar
+  // has no days inside the current 90-day window.
+  if (!usable) {
+    SCORES_NOW.recovery.dataDate = 'No WHOOP data in window — showing last known';
+    window.__VITAL_90DAY_RANGE__ = rangeLabel;
+    return;
+  }
+
+  // Re-weight across only the components we can actually score, so a missing
+  // metric dilutes nothing and contributes nothing.
+  const parts = [
+    { s: recScore,   w: 0.35 },
+    { s: hrvScore,   w: 0.25 },
+    { s: sleepScore, w: 0.25 },
+    { s: rhrScore,   w: 0.15 },
+  ].filter(p => p.s != null);
+  const partSum = parts.reduce((a, p) => a + p.w, 0);
+  const recoveryOverall = Math.round(parts.reduce((a, p) => a + p.s * p.w, 0) / partSum);
+
   SCORES_NOW.recovery.score = recoveryOverall;
   SCORES_NOW.recovery.prev = SCORES_NOW.recovery.prev || 61;
   SCORES_NOW.recovery.dataDate = 'WHOOP 90-day avg · ' + rangeLabel;
   if (SCORES_NOW.recovery.drivers) {
     SCORES_NOW.recovery.drivers.forEach(dr => {
-      if (dr.name?.includes('Recovery (')) { dr.val = Math.round(avgRec) + '%'; dr.score = recScore; dr.note = '90-day avg — ' + avgRec.toFixed(0) + '%'; }
+      if (dr.name?.includes('Recovery (')) { dr.val = Math.round(avgRec) + '%'; dr.score = recScore; dr.note = '90-day avg'; }
       if (dr.name?.includes('HRV (')) { dr.val = avgHRV.toFixed(1) + ' ms'; dr.score = hrvScore; dr.note = '90-day WHOOP avg'; }
-      if (dr.name?.includes('RHR (')) { dr.val = avgRHR.toFixed(1) + ' bpm'; dr.score = rhrScore; dr.note = '90-day WHOOP avg'; }
-      if (dr.name?.includes('Sleep Duration')) { dr.val = avgSleep.toFixed(1) + 'h'; dr.score = sleepScore; dr.note = '90-day avg'; }
+      if (dr.name?.includes('RHR (')) {
+        dr.val = rhrScore == null ? '—' : avgRHR.toFixed(1) + ' bpm';
+        dr.score = rhrScore; dr.note = rhrScore == null ? 'Not reported in this window' : '90-day WHOOP avg';
+      }
+      if (dr.name?.includes('Sleep')) {
+        if (sleepBasis === 'duration') {
+          dr.name = 'Sleep Duration (avg)';
+          dr.val = avgSleep.toFixed(1) + 'h'; dr.note = '90-day avg duration';
+        } else if (sleepBasis === 'performance') {
+          dr.name = 'Sleep Performance (avg)';
+          dr.val = avgSleepPerf.toFixed(0) + '%';
+          dr.note = '90-day avg — % of sleep need met. Duration is not in the feed.';
+        } else {
+          dr.name = 'Sleep'; dr.val = '—'; dr.note = 'Not reported in this window';
+        }
+        dr.score = sleepScore;
+      }
     });
   }
   if (SCORES_NOW.cardiovascular?.drivers) {
@@ -258,9 +309,15 @@ export function applyLiveScores(stats, rangeLabel) {
     return { date: k, recovery: cd.rec, hrv: cd.hrv, rhr: cd.rhr, sdur: cd.sdur, sleep: cd.slp,
              workouts: cr.map(w => ({ strain: w.strain, cat: w.cat, sport: null })) };
   });
-  const stats = recomputeScoresFromHistory(staticDays);
   const rangeLabel = fmt(d90) + ' – ' + fmt(today);
-  applyLiveScores(stats, rangeLabel);
+  // CAL_DATA is a fixed historical set and will fall outside the rolling
+  // 90-day window as time passes. When it does, skip the seed computation and
+  // wait for the live fetch instead of scoring an empty window.
+  if (staticDays.length > 0) {
+    applyLiveScores(recomputeScoresFromHistory(staticDays), rangeLabel);
+  } else {
+    window.__VITAL_90DAY_RANGE__ = rangeLabel;
+  }
 
   // ─── Body Comp — measured DXA takes precedence over BIA estimates ───
   // The Sep 2 2026 BodySpec DXA supersedes the Hume BIA series, which ends
